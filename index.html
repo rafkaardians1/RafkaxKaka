@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- GANTI: Judul halaman dengan namamu -->
+    <title>Beranda - Rafka Ardian</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        softblue: '#EBF4FA',
+                        tealwarm: '#2A7B7C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi Marquee untuk Galeri Foto Kenangan Nostalgia */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-container:hover .marquee-track,
+        .marquee-container:active .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Animasi muncul halus saat scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-700 font-sans antialiased selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
+
+    <!-- NAVIGASI SEDERHANA -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- GANTI: Nama panggilan pemilik di kiri -->
+                <a href="#awal" class="text-lg font-extrabold tracking-tight text-slate-800 hover:text-tealwarm transition-colors">
+                    [Nama Panggilan Kamu]
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+                    <a href="#tentang" class="hover:text-tealwarm transition-colors">Biografi</a>
+                    <a href="#keahlian" class="hover:text-tealwarm transition-colors">Keahlian</a>
+                    <a href="#pendidikan" class="hover:text-tealwarm transition-colors">Pendidikan</a>
+                    <a href="#organisasi" class="hover:text-tealwarm transition-colors">Organisasi</a>
+                    <a href="#kenangan" class="hover:text-tealwarm transition-colors">Kenangan</a>
+                    <a href="#prestasi" class="hover:text-tealwarm transition-colors">Prestasi</a>
+                    <a href="#kontak" class="hover:text-tealwarm transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-200/60 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-5 py-3 space-y-1 shadow-sm">
+            <a href="#tentang" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Biografi</a>
+            <a href="#keahlian" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Keahlian</a>
+            <a href="#pendidikan" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Pendidikan</a>
+            <a href="#organisasi" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Organisasi</a>
+            <a href="#kenangan" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Kenangan</a>
+            <a href="#prestasi" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Prestasi</a>
+            <a href="#kontak" class="mobile-link block py-2 text-sm font-medium text-slate-700 hover:text-tealwarm">Kontak</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO: ILUSTRASI SVG PEMANDANGAN SORE + KATA-KATA HARI INI TETAP DI DALAM SVG -->
+        <section id="awal" class="pt-8 pb-6 sm:pt-12 sm:pb-10 px-5 sm:px-6">
+            <div class="max-w-5xl mx-auto reveal active">
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-[#FDF3E7]">
+                    <!-- SVG Artistik Pemandangan Senja -->
+                    <svg viewBox="0 0 900 420" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi pemandangan sore dengan langit senja, awan, siluet bukit, pohon, matahari terbenam, dan Kata-Kata Hari Ini">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#D4E8F8"/>
+                                <stop offset="50%" stop-color="#FDE8D4"/>
+                                <stop offset="100%" stop-color="#F7C5A0"/>
+                            </linearGradient>
+                            <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFEAAB"/>
+                                <stop offset="100%" stop-color="#F8B06B"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Langit Senja -->
+                        <rect width="900" height="420" fill="url(#skyGrad)"/>
+
+                        <!-- Bintang Halus -->
+                        <path d="M125 58L127.5 65L134.5 67.5L127.5 70L125 77L122.5 70L115.5 67.5L122.5 65L125 58Z" fill="#FFFFFF" opacity="0.9"/>
+                        <path d="M775 72L777 78L783 80L777 82L775 88L773 82L767 80L773 78L775 72Z" fill="#FFFFFF" opacity="0.85"/>
+                        <circle cx="240" cy="48" r="3" fill="#FFFFFF" opacity="0.8"/>
+                        <circle cx="655" cy="52" r="3" fill="#FFFFFF" opacity="0.75"/>
+                        <circle cx="515" cy="40" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+
+                        <!-- Matahari Terbenam -->
+                        <circle cx="715" cy="196" r="56" fill="url(#sunGrad)" opacity="0.92"/>
+                        <circle cx="715" cy="196" r="76" fill="#FFE8A3" opacity="0.24"/>
+
+                        <!-- Awan Lembut -->
+                        <path d="M90 124C90 113 99 104 110 104C114 104 118 105.2 121 107.2C125 97 135 90 147 90C162 90 174 102 174 117C174 117.5 174 118 173.9 118.4C182 120 188 127 188 135.5C188 145 180 153 170.5 153H105C96.7 153 90 146.3 90 138V124Z" fill="#FFFFFF" opacity="0.82"/>
+                        <path d="M620 108C620 99 627 92 636 92C639 92 642 93 645 94.5C648 87 655 81 664 81C675 81 684 90 684 101C691 102 696 108 696 115C696 123 689.5 129 681.5 129H632C625.4 129 620 123.6 620 117V108Z" fill="#FFFFFF" opacity="0.72"/>
+
+                        <!-- Pegunungan & Bukit Berlapis -->
+                        <path d="M0 302C120 232 230 248 340 288C450 222 575 218 700 272C780 242 845 252 900 276V420H0V302Z" fill="#B6D3D7"/>
+                        <path d="M0 330C150 286 270 306 410 336C540 292 700 276 900 322V420H0V330Z" fill="#7AA6A4"/>
+                        <path d="M0 358C180 326 380 348 580 338C720 330 820 342 900 358V420H0V358Z" fill="#2A7B7C"/>
+
+                        <!-- Siluet Pohon Cemara & Bukit Kanan -->
+                        <g fill="#1E4B4C">
+                            <path d="M775 250L752 315H798L775 250Z"/>
+                            <path d="M775 280L745 342H805L775 280Z"/>
+                            <rect x="771" y="340" width="8" height="26" rx="2"/>
+                            <path d="M825 275L806 330H844L825 275Z"/>
+                            <path d="M825 302L800 352H850L825 302Z"/>
+                            <rect x="822" y="350" width="6" height="22" rx="2"/>
+                        </g>
+
+                        <!-- Siluet Dedaunan Bingkai Kiri -->
+                        <g opacity="0.9">
+                            <path d="M-10 420C20 350 45 290 75 250C65 295 62 355 58 420H-10Z" fill="#1F6061"/>
+                            <path d="M35 320C55 295 78 282 102 278C86 300 66 318 35 320Z" fill="#4E9F8E"/>
+                            <path d="M22 365C48 338 78 326 108 328C86 350 58 368 22 365Z" fill="#3B8777"/>
+                        </g>
+
+                        <!-- Kartu Teks Tetap "Kata-Kata Hari Ini" di Dalam Bingkai SVG (TANPA tombol ganti) -->
+                        <foreignObject x="46" y="146" width="490" height="156">
+                            <div xmlns="http://www.w3.org/1999/xhtml" class="font-sans">
+                                <div class="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-5 sm:p-6 shadow-md">
+                                    <p class="text-[11px] font-bold uppercase tracking-widest text-[#2A7B7C] mb-2">
+                                        ✨ Kata-Kata Hari Ini
+                                    </p>
+                                    <!-- GANTI: Kutipan tetap pilihanmu -->
+                                    <p class="text-[16px] sm:text-lg font-bold text-slate-800 leading-snug mb-2">
+                                        "Langkah kecil yang konsisten hari ini akan membawa perubahan besar di masa depan."
+                                    </p>
+                                    <p class="text-xs font-medium text-slate-600">— Pengingat Diri</p>
+                                </div>
+                            </div>
+                        </foreignObject>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PERKENALAN SINGKAT -->
+        <section id="perkenalan" class="pb-14 sm:pb-16 px-5 sm:px-6">
+            <div class="max-w-2xl mx-auto text-center space-y-3 reveal active">
+                <p class="inline-block px-3.5 py-1 rounded-full bg-softblue text-tealwarm text-xs font-semibold tracking-wide">
+                    Halo, selamat datang! 👋
+                </p>
+                <!-- GANTI: Sapaan dan perkenalan singkat -->
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-800">
+                    Saya <span class="text-tealwarm">Rafka Ardian Saputra</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Selamat mampir di ruang kecil saya di internet. Website sederhana ini saya buat hanya karena untuk belajar saja
+            </div>
+        </section>
+
+        <!-- 3. FOTO & BIOGRAFI SINGKAT (2 KOLOM) -->
+        <section id="tentang" class="py-14 sm:py-20 px-5 sm:px-6 bg-white border-y border-slate-200/60">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center reveal">
+                    <!-- Kolom Kiri: Placeholder Foto Profil -->
+                    <div class="md:col-span-5 flex justify-center">
+                        <div class="w-64 sm:w-72 md:w-full max-w-xs aspect-[4/5] rounded-3xl overflow-hidden shadow-md border-4 border-cream bg-slate-100">
+                            <!-- GANTI: Ganti URL src dengan foto profilmu -->
+                            <img
+                                src="https://placehold.co/500x625/EBF4FA/2A7B7C?text=Foto+Profil"
+                                alt="Foto Profil [Nama Panggilan Kamu]"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Daftar Biodata (Format Persis) -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-tealwarm">Biografi Singkat</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Ayo kenalan! </h2>
+                        </div>
+
+                        <!-- GANTI: Isi biodata sesuai data yang nyaman dibagikan -->
+                        <div class="bg-cream rounded-3xl p-6 border border-slate-200/70 space-y-3 text-sm sm:text-base">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 pb-2.5 border-b border-slate-200/60">
+                                <span class="sm:w-40 font-semibold text-slate-500">Nama</span>
+                                <span class="font-bold text-slate-800">= Rafka Ardian Saputra - Rafka / mas Kaka</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 pb-2.5 border-b border-slate-200/60">
+                                <span class="sm:w-40 font-semibold text-slate-500">Sekolah</span>
+                                <span class="font-bold text-slate-800">= SMAN 1 Krian</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 pb-2.5 border-b border-slate-200/60">
+                                <span class="sm:w-40 font-semibold text-slate-500">Kelas </span>
+                                <span class="font-bold text-slate-800">= X-7 </span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 pb-2.5 border-b border-slate-200/60">
+                                <span class="sm:w-40 font-semibold text-slate-500">Domisili</span>
+                                <span class="font-bold text-slate-800">= Sidoarjo, Jawa Timur</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                                <span class="sm:w-40 font-semibold text-slate-500">Hobi</span>
+                                <span class="font-bold text-slate-800">= Membaca, Menulis, Tidur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KEAHLIAN & BAKAT -->
+        <section id="keahlian" class="py-14 sm:py-20 px-5 sm:px-6">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealwarm">Potensi</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Keahlian & Bakat</h2>
+                    <p class="text-sm text-slate-500 mt-2">Beberapa hal yang senang saya pelajari dan tekuni.</p>
+                </div>
+
+                <!-- GANTI: Sesuaikan daftar keahlian atau bakatmu -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-center hover:border-tealwarm/40 transition-colors">
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-softblue text-tealwarm flex items-center justify-center mb-3">
+                            <i data-lucide="palette" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Fisika - Matematika</h3>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-center hover:border-tealwarm/40 transition-colors">
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                            <i data-lucide="camera" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Coding Informatika</h3>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-center hover:border-tealwarm/40 transition-colors">
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-teal-50 text-tealwarm flex items-center justify-center mb-3">
+                            <i data-lucide="mic" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Public Speaking</h3>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-center hover:border-tealwarm/40 transition-colors">
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                            <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Menulis</h3>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-center hover:border-tealwarm/40 transition-colors">
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Organisasi</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RIWAYAT PENDIDIKAN (TIMELINE VERTIKAL SD - SMP - SMA) -->
+        <section id="pendidikan" class="py-14 sm:py-20 px-5 sm:px-6 bg-white border-y border-slate-200/60">
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealwarm">Akademik</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Riwayat Pendidikan</h2>
+                </div>
+
+                <!-- Timeline Vertikal -->
+                <div class="relative border-l-2 border-teal-100 ml-4 sm:ml-6 space-y-8">
+                    <!-- SMA -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tealwarm ring-4 ring-white"></span>
+                        <!-- GANTI: Tahun & nama SMA (bisa disamarkan demi privasi) -->
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-tealwarm text-xs font-semibold mb-1.5">2026 – Sekarang</span>
+                        <h3 class="text-lg font-bold text-slate-800">SMA — SMAN 1 Krian</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Kelas X-7 - SMANIKA</p>
+                    </div>
+
+                    <!-- SMP -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-white"></span>
+                        <!-- GANTI: Tahun & nama SMP -->
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 text-xs font-semibold mb-1.5">2023 – 2026</span>
+                        <h3 class="text-lg font-bold text-slate-800">SMP — SMPN 2 Krian</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Pramuka dan Cospenda IPA</p>
+                    </div>
+
+                    <!-- SD -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-white"></span>
+                        <!-- GANTI: Tahun & nama SD -->
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold mb-1.5">2016 – 2023</span>
+                        <h3 class="text-lg font-bold text-slate-800">SD — SDN Kemangsen 2 Balongbendo</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Petulangan mencari jalan pintas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ORGANISASI SAAT INI (GRID 4 KARTU) -->
+        <section id="organisasi" class="py-14 sm:py-20 px-5 sm:px-6">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealwarm">EKSTRAKURIKULER</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Organisasi Saat Ini</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Kartu Organisasi 1 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm flex items-start gap-5 hover:border-tealwarm/40 transition-colors">
+                        <!-- GANTI: Ganti SVG ini dengan <img> logo aslimu jika ada -->
+                        <div class="w-16 h-16 rounded-2xl bg-softblue flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Organisasi 1">
+                                <circle cx="24" cy="24" r="18" stroke="#2A7B7C" stroke-width="3"/>
+                                <path d="M24 14L27 21L34 22L29 27L30 34L24 30L18 34L19 27L14 22L21 21L24 14Z" fill="#2A7B7C"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <!-- GANTI: Nama organisasi 1 & jabatan -->
+                            <h3 class="text-lg font-bold text-slate-800">PMR Madya unit SMAN 1 Krian</h3>
+                            <p class="text-sm font-semibold text-tealwarm mt-0.5">Anggota - Sie Bakti Masyarakat</p>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-2">
+                                <i>Siammo Tutti Frateli</i> - Kita Semua bersaudara
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Organisasi 2 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm flex items-start gap-5 hover:border-tealwarm/40 transition-colors">
+                        <div class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Organisasi 2">
+                                <rect x="8" y="8" width="32" height="32" rx="10" stroke="#D97706" stroke-width="3"/>
+                                <path d="M16 30L24 16L32 30H16Z" fill="#F59E0B"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <!-- GANTI: Nama organisasi 2 & jabatan -->
+                            <h3 class="text-lg font-bold text-slate-800">Pramuka Sawunggaling - Dewi Sangkrah</h3>
+                            <p class="text-sm font-semibold text-amber-700 mt-0.5">Anggota</p>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-2">
+                                FIRE FIRE FIRE GACORR
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Organisasi 3 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm flex items-start gap-5 hover:border-tealwarm/40 transition-colors">
+                        <div class="w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Organisasi 3">
+                                <path d="M24 8L38 16V32L24 40L10 32V16L24 8Z" stroke="#0284C7" stroke-width="3"/>
+                                <circle cx="24" cy="24" r="6" fill="#0EA5E9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <!-- GANTI: Nama organisasi 3 & jabatan -->
+                            <h3 class="text-lg font-bold text-slate-800">RenewRise Student Company</h3>
+                            <p class="text-sm font-semibold text-sky-700 mt-0.5">Director Of Finance</p>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-2">
+                                Semangat, Berjuang, Suksess! 
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Organisasi 4 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm flex items-start gap-5 hover:border-tealwarm/40 transition-colors">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Organisasi 4">
+                                <circle cx="24" cy="24" r="16" stroke="#059669" stroke-width="3"/>
+                                <path d="M24 15V33M15 24H33" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <!-- GANTI: Nama organisasi 4 & jabatan -->
+                            <h3 class="text-lg font-bold text-slate-800">Forum Debat orasi Siswa SMANIKA</h3>
+                            <p class="text-sm font-semibold text-emerald-700 mt-0.5">Anggota</p>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-2">
+                              <i>Ex Favilla Nos Resurgemus</i> - Dari abu kita bangkit kembali
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GALERI FOTO KENANGAN NOSTALGIA (AUTO-SCROLL MARQUEE) -->
+        <section id="kenangan" class="py-14 sm:py-20 bg-white border-y border-slate-200/60 overflow-hidden">
+
+            <div class="marquee-container w-full overflow-hidden py-4 cursor-pointer">
+                <div class="marquee-track flex gap-6 px-3">
+                    <!-- Set 1: GANTI foto dan keterangan singkat -->
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[-1deg] hover:rotate-0 transition-transform">
+                        <img src="IMG-20240229-WA0015.jpg" alt="Kenangan 1" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Penyambutan Tamu SMP 2024</figcaption>
+                    </figure>
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[1.5deg] hover:rotate-0 transition-transform">
+                        <img src="IMG-20240504-WA0020.jpg" alt="Kenangan 2" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Lomba ASEC 2024</figcaption>
+                    </figure>
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[-1.5deg] hover:rotate-0 transition-transform">
+                        <img src="IMG-20241019-WA0003.jpg" alt="Kenangan 3" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Pramukrida 2024</figcaption>
+                    </figure>
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[1deg] hover:rotate-0 transition-transform">
+                        <img src="P1980504.JPG" alt="Kenangan 4" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Jelajah Kota 2025</figcaption>
+                    </figure>
+
+                    <!-- Set 2 (Duplikat untuk animasi seamless tanpa putus) -->
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[-1deg] hover:rotate-0 transition-transform" aria-hidden="true">
+                        <img src="IMG-20240218-WA0222.jpg" alt="Kenangan 1" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Lomba DS MGKP 2024</figcaption>
+                    </figure>
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[1.5deg] hover:rotate-0 transition-transform" aria-hidden="true">
+                        <img src="38494_86533b019980e7ae8c26712150248209-29_7_2024, 11.08.15.jpg" alt="Kenangan 2" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Perjusa 2024</figcaption>
+                    </figure>
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[-1.5deg] hover:rotate-0 transition-transform" aria-hidden="true">
+                        <img src="IMG-20240710-WA0003.jpg" alt="Kenangan 3" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Latihan Demos 2024</figcaption>
+                    </figure>
+                    <figure class="w-60 sm:w-64 bg-cream p-3 pb-5 rounded-2xl shadow-sm border border-slate-200/70 shrink-0 rotate-[1deg] hover:rotate-0 transition-transform" aria-hidden="true">
+                        <img src="IMG-20240811-WA0010.jpg" alt="Kenangan 4" class="w-full h-44 object-cover rounded-xl mb-3">
+                        <figcaption class="text-center text-xs font-medium text-slate-600">Lomba Penggalang Terampil 2024</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+       <!-- 8. DERETAN PRESTASI & KEGIATAN (SMP - SMA) -->
+        <section id="prestasi" class="py-14 sm:py-20 px-5 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealwarm">Rekam Jejak</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Prestasi & Kegiatan (SMP – SMA)</h2>
+                    <p class="text-sm text-slate-500 mt-2">Seluruh pengalaman perlombaan, kejuaraan, pembinaan, literasi, dan kegiatan selama masa SMP hingga SMA.</p>
+                </div>
+
+                <!-- GRID TERPADU: SEMUA 54 ITEM LOMBA & KEGIATAN (TANPA FILTER & TANPA LABEL KATEGORI) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 1 Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">MGKP Dance Semaphore 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 2 Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">DS ASEC (Antartika Scout Eksploration Competition) 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 1 Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pionering ASEC (Antartika Scout Eksploration Competition) 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pionering Jembatan</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Penggalang Terampil 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka/Wapinru</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 1</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Lomba Tingkat II 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka/first LT</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 3</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Lomba Tingkat III 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Peringkat 64</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">OSN IPA 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA OSN</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">Peserta olimpiade TIK</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Informatika Youth Festival 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Informatika</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">Peserta lomba Poster</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Informatika Youth Festival 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Informatika</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Finalis Bahasa Indonesia</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Pelajar Nusantara (Opus) 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Bahasa Indonesia</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Finalis Bidang IPA</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Pelajar Nusantara (Opus) 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[11px] font-bold">Medali Perunggu IPS</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Pelajar Nusantara (Opus) 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPS</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade C'9 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPS</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Emas bidang IPA</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Internasional USU 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Medali Emas</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Sains Siswa Nasional (OSSN IV) 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPS</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-bold">Medali Perak</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Sains Siswa Nasional (OSSN IV) 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Gebyar Ilmiah Sains Nasional (GIS) 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Digital Wellness 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Prestasi Junior Indonesia</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 1</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">LT II 2025 Kwarran Krian</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Juara 3</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">LT III 2025 Kwarcab Sidoarjo</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Olimpiade Sains Nasional 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Musyawarah Guru Mata Pelajaran IPA 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Photon 2024 Unesa</h4>
+                        <p class="text-xs text-slate-500 mt-1">Fisika</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Jelajah Kota 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">LAST EVENT SMP</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Peserta</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Lomba Gerak Jalan 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">First Event SMA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Peserta Joti WOSM</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Jota-Joti 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Mendapat 5 Badge</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">MADYA 3</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">GEMPA 2026 DS JINGGLE</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka SMA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">PerJuSa Pramukrida 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Asisten Pembina</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">Alun-alun Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Festival Toleransi 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Kelas 7</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 1 Wonoayu</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pembinaan OSN 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">OSN IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 1 Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pembinaan OSN 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">OSN IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 1 Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pembinaan OSN 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">OSN IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 5/6 Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pembinaan OSN 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">OSN IPA</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">UJLP Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelatihan Resensi Buku 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Kelas 8</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">"Sekolah Kejujuran"</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Menulis Cerpen 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Diterbitkan menjadi buku</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">"Tembe Mburi"</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Menulis Geguritan 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Majalah Sidoarjo</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Duta Pemustaka 2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">Kelas 7</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Duta Pemustaka 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Kelas 8</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelatihan Kearsipan</h4>
+                        <p class="text-xs text-slate-500 mt-1">Bersama DPR dan Perpusda</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">Taman Agrikultur Lebo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelatihan Tanaman</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelantikan Pengurus 2023/2024</h4>
+                        <p class="text-xs text-slate-500 mt-1">EVENT PERTAMA Pramuka</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelantikan Pengurus 2024/2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Tim Ketua Pramukrida</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian-Gresik</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Diklat Pramukrida 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pelantikan Rakit</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Perjusa 2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Sie Konsumsi</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Era KPOP 2024/2025</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pleton 3</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">SMPN 2 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelantikan Pengurus 2024/2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Panitia</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">SMAN 1 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">PTA SMANIKA 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pinsa</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">SMAN 1 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Petugas Upacara hari pramuka 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pembaca Doa</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">SMAN 1</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Petugas Upacara hari kesaktian</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pembaca doa</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">SMAN 1 Krian</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Petugas Upacara pelantikan OSIS</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pembaca doa</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Safe Form Harm</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelatihan WOSM-1 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Lulus</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Safe For Harm Kwarnas</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelatihan SFH-3 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Lulus</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Safe Form Harm Kwarnas</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Pelatihan SFH-1 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Lulus</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-tealwarm text-[11px] font-bold">Alun-Alun Sidoarjo</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800">CFD saka bakti husada x puskesmas krian 2026</h4>
+                        <p class="text-xs text-slate-500 mt-1">Kelas 10</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+       
+    </main>
+
+    <!-- 9. KONTAK & FOOTER (HANYA INSTAGRAM DAN EMAIL) -->
+    <footer id="kontak" class="py-16 px-5 sm:px-6 bg-white border-t border-slate-200/60 text-center">
+        <div class="max-w-xl mx-auto space-y-6 reveal">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800">Tetap Terhubung</h2>
+                <p class="text-sm text-slate-500 mt-1">Kamu bisa menyapa saya lewat Instagram atau Email di bawah ini.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <!-- GANTI: Link & username Instagram kamu -->
+                <a href="https://instagram.com/username_ig" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-cream border border-slate-200 text-slate-800 font-semibold text-sm hover:border-pink-300 hover:text-pink-600 shadow-sm transition-all">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    @rafkaxkaka
+                </a>
+
+                <!-- GANTI: Alamat email kamu -->
+                <button id="copy-email-btn" data-email="emailkamu@contoh.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-tealwarm text-white font-semibold text-sm hover:opacity-95 shadow-sm transition-all">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>rafkasyahputa@gmail.com</span>
+                    <i data-lucide="copy" class="w-3.5 h-3.5 opacity-80"></i>
+                </button>
+            </div>
+
+            <p id="copy-feedback" class="hidden text-xs font-semibold text-tealwarm">
+                ✓ Alamat email berhasil disalin!
+            </p>
+
+            <div class="pt-8 border-t border-slate-200/70 text-xs text-slate-400">
+                &copy; <span id="year"></span> [Nama Panggilan Kamu]. Dibuat dengan sederhana & hangat.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Tahun otomatis di footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu navigasi mobile
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Filter Prestasi & Kegiatan (Semua / SMP / SMA)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-tealwarm', 'text-white');
+                    b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                });
+                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                btn.classList.add('bg-tealwarm', 'text-white');
+
+                timelineItems.forEach(item => {
+                    if (filter === 'semua' || item.dataset.level === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Tombol Salin Alamat Email (menggunakan execCommand agar aman di dalam Preview/iFrame)
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+        copyEmailBtn.addEventListener('click', () => {
+            const email = copyEmailBtn.dataset.email;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyFeedback.classList.remove('hidden');
+            setTimeout(() => copyFeedback.classList.add('hidden'), 2500);
+        });
+
+        // Animasi muncul halus saat scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+
+
+
+
+  
